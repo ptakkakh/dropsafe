@@ -1,0 +1,81 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SOLANA_CLUSTER: devnet
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Install pinned workspace dependencies
+        run: |
+          npm install --global "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+      - name: Verify Devnet evidence and run offline tests
+        run: pnpm run verify
+      - name: Type-check the web app, worker and shared code
+        run: pnpm run typecheck
+      - name: Check keeper authorization and the 72-hour boundary in LiteSVM
+        run: |
+          python3 -m venv "$RUNNER_TEMP/svm"
+          "$RUNNER_TEMP/svm/bin/pip" install solders==0.29.0
+          "$RUNNER_TEMP/svm/bin/python" chain/tests/clock.py
+      - name: Build the wallet-enabled web app
+        run: pnpm --filter @dropsafe/web build
+
+  # Merges a Dependabot PR once `verify` has passed on it. GitHub's own auto-merge needs a paid plan
+  # for private repositories, so this job does the same thing. Patch and minor npm/cargo bumps merge;
+  # major ones wait for a person, except GitHub Actions, whose majors are exercised by this very run.
+  dependabot-merge:
+    needs: verify
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge if every update in it is allowed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # One verdict per dependency: a major bump is fine only for dev tooling (types, test runners),
+          # which CI above has just built and tested; a major bump of anything the app runs waits for a person.
+          verdicts="$(gh api "repos/$REPO/pulls/$PR/commits" --jq '.[].commit.message' | awk '
+            /^ *- dependency-name:/ { name = $3; kind = "" }
+            /^ *dependency-type:/   { kind = $2 }
+            /^ *update-type: version-update:semver-/ {
+              bump = $2; sub(/version-update:semver-/, "", bump)
+              print ((bump == "major" && kind != "direct:development") ? "hold" : "ok"), name, bump, kind
+            }')"
+          printf '%s\n' "${verdicts:-none}"
+          if [ -z "$verdicts" ]; then echo "no update metadata; leaving it for a person"; exit 0; fi
+          case "$HEAD_REF" in dependabot/github_actions/*) ;; *)
+            if printf '%s\n' "$verdicts" | grep -q '^hold '; then echo "a runtime dependency jumps a major version; leaving it for a person"; exit 0; fi ;;
+          esac
+          gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
