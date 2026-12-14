@@ -1,0 +1,16 @@
+.local
+.env*
+*.log
+*.png
+*.zip
+*.mp4
+*.webm
+*.srt
+Kieszonkowe-dane
+chain
+scripts
+tests
+.videos
+.git
+.next
+node_modules

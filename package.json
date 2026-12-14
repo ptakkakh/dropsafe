@@ -1,0 +1,33 @@
+{
+  "name": "dropsafe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local node_modules/next/dist/bin/next dev apps/web --webpack -H 127.0.0.1 -p 3180",
+    "build": "node --env-file-if-exists=.env.local node_modules/next/dist/bin/next build apps/web --webpack",
+    "start": "node --env-file-if-exists=.env.local node_modules/next/dist/bin/next start apps/web -H 127.0.0.1 -p 3180",
+    "test": "node --test tests/*.test.mjs",
+    "keeper": "node --env-file-if-exists=.env.local apps/worker/keeper.mjs",
+    "local": "node scripts/serve.mjs",
+    "verify": "node scripts/verify-evidence.mjs && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@wallet-standard/app": "^1.1.1",
+    "bs58": "^4.0.1",
+    "buffer": "^6.0.3",
+    "lucide-react": "^1.91.0",
+    "motion": "^12.43.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}

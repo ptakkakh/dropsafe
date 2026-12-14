@@ -1,0 +1,12 @@
+{
+  "cluster": "devnet",
+  "program": "CRuJfRMBgNwH1e6NeHY39me5Bg9mAB8L2ACtgc7E7EPs",
+  "vault": "8WM7WbW21d7PqrMC9mNHXnJSKLTU21Sy8DVWUPa5fQJf",
+  "sha256": "5318a9a342c9937d38bb273e8094aec5f97d959d2e951ffd141bbe322367a45b",
+  "transactions": {
+    "initialize": "52inpupTv1un9hhmKXDcHCxCb4AfJ36AH6pxzNpZSurdYjHm9AQvPMaMWFMqhgnc2tXzsYeUMPYM7M32Hx4j5k1X",
+    "sweep": "UMYqSTw86uQU9i5DKKPEmfhdhrjuCpwDGdDobZywBgA9AnnQ6gaXG3s4N6bEE4eqRyrAMwBs7n5GvMHq71eAmCc",
+    "request": "29697ZFSjg2XAFBxCTu3SkcH2aqt4vzYEh4NiYDSFWo6VheAoCY5DnRjYLTpLN5rPHYTcNPYVY52E517AwwBEE92",
+    "veto": "2LSj7bF7Uw1njiaDP9Y4i541c7BzUoEs4n6wzo5fmQnSNaGRfoPUPN1qd2L3UVcPWUwenCEKh5WMnzZA2FaFHszN"
+  }
+}

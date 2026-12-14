@@ -1,0 +1,240 @@
+.welcome {
+  width: min(90%, 515px);
+  margin: auto;
+  text-align: center;
+  padding: 8px 0 34px;
+}
+.welcome .bar {
+  gap: 20px;
+}
+.steps {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.steps button {
+  height: 6px;
+  flex: 1;
+  padding: 0;
+  background: #dbdcd4;
+}
+.steps .done {
+  background: #ffca0a;
+}
+.welcome section {
+  animation: enter 0.35s both;
+}
+.welcome h2 {
+  line-height: 1.13;
+  text-wrap: balance;
+  font-size: clamp(29px, 4.2vw, 40px);
+}
+.welcome p {
+  margin: 18px auto;
+  max-width: 430px;
+  min-height: 78px;
+  text-wrap: pretty;
+}
+.welcome .actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+.welcome .actions button {
+  height: 54px;
+}
+.welcome .yellow {
+  min-width: 190px;
+}
+.welcome .steel,
+.introcard {
+  height: clamp(215px, 36svh, 345px);
+  margin: 18px auto;
+  max-width: 100%;
+}
+.introcard {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.introcard .card {
+  position: relative;
+  inset: auto;
+  text-align: left;
+  width: min(78%, 42svh);
+  font-size: clamp(10px, 1.7svh, 14px);
+}
+.steel {
+  display: block;
+  overflow: visible;
+}
+.dial {
+  animation: turn 0.95s 0.15s cubic-bezier(0.15, 0.6, 0.35, 1) both;
+}
+.deposit {
+  animation: deposit 2.8s 0.25s ease both;
+}
+@keyframes deposit {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  25%,
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translateY(56px) scaleY(0.02);
+    opacity: 0;
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-150deg);
+  }
+}
+.vaultPanel {
+  position: relative;
+  isolation: isolate;
+  min-height: 215px;
+}
+.vaultPanel .steel {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  height: 78%;
+  z-index: -1;
+}
+.vaultPanel strong {
+  width: 69%;
+}
+.tour {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  background: transparent;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+.tour::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.focus {
+  position: absolute;
+  border: 3px solid #ffd126;
+  box-shadow: 0 0 0 200vmax #10120fc4;
+  border-radius: 21px;
+  transition: all 0.23s;
+  pointer-events: none;
+}
+.note {
+  position: absolute;
+  width: min(345px, 100vw - 28px);
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 15px 50px #0002;
+}
+.note small {
+  font-weight: 800;
+  margin: 0;
+}
+.note h3 {
+  margin-top: 10px;
+}
+.note p {
+  font-size: 15px;
+  margin-top: 7px;
+}
+body:has(.tour[open]) {
+  overflow: hidden;
+}
+@media (max-width: 680px) {
+  .vaultPanel .steel {
+    height: auto;
+    width: 34%;
+    top: 12%;
+    right: 2%;
+  }
+  .vaultPanel {
+    min-height: 185px;
+  }
+  .vaultPanel .bar {
+    flex-wrap: wrap;
+  }
+  .tools .help {
+    padding: 9px;
+  }
+  .welcome .bar {
+    gap: 13px;
+  }
+  .welcome .steel {
+    width: 90%;
+  }
+  .tools button {
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steel *,
+  .welcome section,
+  .focus {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.currency {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #eaeae4;
+  border-radius: 14px;
+  margin: 12px auto;
+}
+.currency button {
+  flex: 1;
+  background: transparent;
+  padding: 10px 4px;
+  font-size: 14px;
+  border-radius: 11px;
+}
+.currency button[aria-pressed="true"] {
+  color: white;
+  background: #1a1b18;
+}
+.currency button:disabled {
+  opacity: 0.4;
+}
+.currencyChoice {
+  max-width: 350px;
+  margin: auto;
+}
+.welcome section:has(.currencyChoice) .introcard {
+  height: clamp(170px, 29svh, 290px);
+  margin: 10px auto;
+}
+.welcome section:has(.currencyChoice) .card {
+  width: min(70%, 36svh);
+}
+.welcome section:has(.currencyChoice) p {
+  min-height: 0;
+  margin: 13px auto 18px;
+}
+@media (max-height: 740px) {
+  .welcome section:has(.currencyChoice) .introcard {
+    height: 23svh;
+  }
+  .welcome section:has(.currencyChoice) .card {
+    width: min(62%, 31svh);
+    font-size: 10px;
+  }
+  .welcome .actions {
+    margin-top: 14px;
+  }
+}

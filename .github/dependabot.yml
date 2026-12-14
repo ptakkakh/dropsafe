@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      workspace-patches:
+        update-types: [patch]
+    open-pull-requests-limit: 5
+    ignore:
+      # the wallet adapters are built on web3.js 1.x; a major moves to a different API
+      - dependency-name: "@solana/web3.js"
+        update-types: [version-update:semver-major]
+  - package-ecosystem: cargo
+    directory: "/chain"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
