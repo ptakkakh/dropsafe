@@ -14,6 +14,8 @@ import { discover } from "@dropsafe/shared/wallets";
 const links: [string, string, string?][] = [
   ["Phantom", "https://phantom.com/download", "/phantom.svg"],
   ["Solflare", "https://solflare.com", "/solflare.svg"],
+  ["Backpack", "https://backpack.app/"],
+  ["OKX Wallet", "https://web3.okx.com/"],
 ];
 export default function WalletOptions({
   connect,

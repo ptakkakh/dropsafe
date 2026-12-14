@@ -69,3 +69,22 @@ test("standard signing preserves other signatures", async () => {
   wallet.accounts = [];
   assert.equal(adapter.publicKey, undefined);
 });
+test("wallet with only signAndSend can use devnet", async () => {
+  const { wallet } = standard("Send");
+  const method = "solana:signAndSendTransaction";
+  delete wallet.features[sign];
+  wallet.accounts[0].features = [method];
+  wallet.features[method] = {
+    signAndSendTransaction: async (input) => {
+      assert.equal(input.chain, chain);
+      return [{ signature: new Uint8Array(64) }];
+    },
+  };
+  const [adapter] = discover([wallet], {});
+  await adapter.connect();
+  assert.equal(
+    (await adapter.signTransaction({ serialize: () => new Uint8Array() }))
+      .submitted,
+    "1".repeat(64),
+  );
+});

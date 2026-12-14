@@ -75,10 +75,12 @@ const canonical = (name: string) =>
 function fromStandard(wallet: Standard): Adapter | null {
   const features = wallet.features;
   const canSign = !!features[sign]?.signTransaction && supports(wallet, sign);
+  const canSubmit =
+    !!features[send]?.signAndSendTransaction && supports(wallet, send);
   if (
     !wallet.chains?.includes(chain) ||
     !features["standard:connect"]?.connect ||
-    !canSign
+    !(canSign || canSubmit)
   )
     return null;
   let account: WalletAccount | undefined;
@@ -95,7 +97,8 @@ function fromStandard(wallet: Standard): Adapter | null {
       account = accounts.find(
         (a) =>
           a.chains.includes(chain) &&
-          a.features.includes(sign),
+          ((canSign && a.features.includes(sign)) ||
+            (canSubmit && a.features.includes(send))),
       );
       if (!account)
         throw Error(
@@ -132,7 +135,8 @@ function fromStandard(wallet: Standard): Adapter | null {
             signed.addSignature(entry.publicKey, entry.signature);
         return signed;
       }
-      throw Error("This account cannot sign transactions.");
+      const [result] = await features[send]!.signAndSendTransaction(input);
+      return { submitted: bs58.encode(result.signature) };
     },
   };
 }
@@ -148,6 +152,9 @@ export function discover(
       found.set(canonical(wallet.name), adapter);
   }
   const fallback: [string, Provider | undefined, string?][] = [
+    ["Backpack", browser.backpack?.solana || browser.backpack],
+    ["Coinbase Wallet", browser.coinbaseSolana],
+    ["OKX Wallet", browser.okxwallet?.solana],
     ["Solflare", browser.solflare, "/solflare.svg"],
     [
       "Phantom",
