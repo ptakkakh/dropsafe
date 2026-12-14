@@ -21,6 +21,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Amount, Modal, Reveal, Scene, fade } from "./Motion";
 import WalletOptions from "./WalletOptions";
 import { localDevnet } from "@dropsafe/shared/wallets";
+import { Passage, usePassage } from "./Passage";
 import { useEffect, useRef, useState } from "react";
 import { Welcome, Tour, Safe } from "./Guide";
 import {
@@ -275,6 +276,7 @@ function Countdown({ time }: { time: number }) {
   );
 }
 export default function Home() {
+  const { flight, enter } = usePassage();
   const reduce = useReducedMotion();
   const [s, set] = useState(initial),
     [page, setPage] = useState(-1),
@@ -514,10 +516,12 @@ export default function Home() {
       if (String(wallet.publicKey) !== address)
         throw Error("Wallet changed. Please reconnect.");
       show("");
-      account(address);
-      provider.current = wallet;
-      set(state);
-      start(state, address);
+      enter(() => {
+        account(address);
+        provider.current = wallet;
+        set(state);
+        start(state, address);
+      });
     });
   }
   function refresh() {
@@ -598,9 +602,11 @@ export default function Home() {
   function demoStart(reset = false) {
     const state = reset ? initial : readDemo();
     show("");
-    set(state);
-    start(state, "", reset);
-    account("");
+    enter(() => {
+      set(state);
+      start(state, "", reset);
+      account("");
+    });
   }
   function leave() {
     alerts([]);
@@ -621,7 +627,13 @@ export default function Home() {
   const Icons = [Wallet, Vault, History];
   return (
     <>
-      <div>
+      <Passage flight={flight}>
+        <Artwork
+          limit={500}
+          money={(n) => formatValue(n, preferred, demoRates[preferred])}
+        />
+      </Passage>
+      <div inert={!!flight}>
         <Scene id={intro ? 1 : page < 0 ? 0 : 2}>
           {intro ? (
             <div className="landing">
