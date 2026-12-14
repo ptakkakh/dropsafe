@@ -1,0 +1,5 @@
+[programs.devnet]
+dropsafe = "CRuJfRMBgNwH1e6NeHY39me5Bg9mAB8L2ACtgc7E7EPs"
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
