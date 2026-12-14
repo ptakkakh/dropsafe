@@ -13,14 +13,16 @@ Run all commands from the repository root with Node 26 and pnpm 11.5.1. Start wi
 
 ### Wallets
 
-The picker lists detected Solana Wallet Standard providers that support Devnet and legacy transactions first. It also checks for injected Phantom and Solflare providers. Expand **More wallets** for installation links. Availability depends on your browser and wallet version.
+The picker lists detected Solana Wallet Standard providers that support Devnet and legacy transactions first. It also checks for injected Phantom, Solflare, Backpack, Coinbase Wallet and OKX Wallet providers. Expand **More wallets** for installation links. Availability depends on your browser and wallet version.
 
 **Local wallet** creates a Devnet signer in this browser without an extension. Its non-exportable Ed25519 key stays in IndexedDB for the current origin. Reconnect from the same browser profile and URL. Clearing site data or closing a private session can permanently erase access. Use test funds only. Copy the address and request Devnet SOL for fees. For a walkthrough without signing or funding, select **Try demo**.
 
+Press Escape to skip the card and vault animation. The app skips it automatically when reduced motion is enabled.
 
 ### Checks
 
 - `pnpm test` checks wallet discovery and signing, the valuation engine, asset conservation, risk factors and demo time lock.
+- `node scripts/wallets.mjs` checks wallet registration, local key persistence and a signature on a simulated transaction in Chrome against a running Devnet-configured server.
 - `node scripts/navigation.mjs` tests Chrome at desktop and mobile widths against the running server.
 - `node scripts/motion.mjs` checks the desktop dialog, mobile bottom sheet, entrance and exit frames, rejected connections, the guided tour and withdrawal flow using a simulated wallet. The interface respects reduced motion preferences.
 - The wallet picker uses the Phantom and Solflare icons distributed with their Solana wallet adapters. Their licenses are in `apps/web/public/`.
