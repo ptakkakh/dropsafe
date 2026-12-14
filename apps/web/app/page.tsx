@@ -633,7 +633,7 @@ export default function Home() {
           money={(n) => formatValue(n, preferred, demoRates[preferred])}
         />
       </Passage>
-      <div inert={!!flight}>
+      <div className="sceneViewport" inert={!!flight}>
         <Scene id={intro ? 1 : page < 0 ? 0 : 2}>
           {intro ? (
             <div className="landing">
