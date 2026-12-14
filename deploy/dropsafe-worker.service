@@ -1,0 +1,20 @@
+[Unit]
+Description=Dropsafe Solana Devnet keeper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dropsafe
+WorkingDirectory=/opt/dropsafe
+ExecStart=/usr/bin/node --env-file=.env.local apps/worker/src/keeper.ts
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
