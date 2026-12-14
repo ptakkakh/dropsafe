@@ -1,0 +1,29 @@
+{
+  "name": "dropsafe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.5.1",
+  "scripts": {
+    "verify:evidence": "node scripts/verify-evidence.mjs",
+    "verify": "pnpm run verify:evidence && pnpm -r test",
+    "dev:web": "pnpm --filter @dropsafe/web dev",
+    "dev:worker": "pnpm --filter @dropsafe/worker dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev": "pnpm run dev:web",
+    "start": "pnpm --filter @dropsafe/web start",
+    "keeper": "pnpm run dev:worker",
+    "local": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "prettier": "^3.10.2",
+    "playwright": "^1.66.0",
+    "bs58": "^4.0.1",
+    "@solana/web3.js": "^1.99.0",
+    "@solana/spl-token": "^0.4.15"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@dropsafe/chain-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:chain": "cd .. && python chain/tests/clock.py"
+  },
+  "dependencies": {
+    "@dropsafe/shared": "workspace:*",
+    "@solana/web3.js": "^1.99.0",
+    "@solana/spl-token": "^0.4.15"
+  }
+}
