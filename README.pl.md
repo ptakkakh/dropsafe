@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <b>Działająca aplikacja: <a href="https://dropsafe-amber.vercel.app">dropsafe-amber.vercel.app</a></b> · <a href="https://dropsafe-amber.vercel.app/demo">demo bez portfela</a>
+  <b>Działająca aplikacja: <a href="https://dropsafe-wallet.vercel.app">dropsafe-wallet.vercel.app</a></b> · <a href="https://dropsafe-wallet.vercel.app/demo">demo bez portfela</a>
 </p>
 
 <p align="center">
-  <a href="https://dropsafe-amber.vercel.app/demo"><b>Demo bez portfela</b></a> ·
+  <a href="https://dropsafe-wallet.vercel.app/demo"><b>Demo bez portfela</b></a> ·
   <a href="#jak-używamy-coingecko-api"><b>Dane CoinGecko</b></a> ·
   <a href="#jak-używamy-solany"><b>Program na Solanie</b></a> ·
   <a href="#jak-decyduje-keeper"><b>Reguły decyzji</b></a> ·
@@ -140,7 +140,7 @@ pnpm install --frozen-lockfile
 pnpm run dev:web
 ```
 
-Aplikacja działa pod adresem [dropsafe-amber.vercel.app](https://dropsafe-amber.vercel.app). Otwórz [/demo](https://dropsafe-amber.vercel.app/demo) i wybierz **Try demo** albo uruchom ją lokalnie i otwórz [port 3180](http://127.0.0.1:3180). Demo działa bez portfela, SOL i kluczy API. Walutę wybierzesz podczas wprowadzenia lub później w **Limits**. Interfejs i adresy stron są po angielsku.
+Aplikacja działa pod adresem [dropsafe-wallet.vercel.app](https://dropsafe-wallet.vercel.app). Otwórz [/demo](https://dropsafe-wallet.vercel.app/demo) i wybierz **Try demo** albo uruchom ją lokalnie i otwórz [port 3180](http://127.0.0.1:3180). Demo działa bez portfela, SOL i kluczy API. Walutę wybierzesz podczas wprowadzenia lub później w **Limits**. Interfejs i adresy stron są po angielsku.
 
 Do transakcji na Devnecie skorzystaj z [instrukcji konfiguracji](deploy/README.md). Podłącz wykryty portfel zgodny z Wallet Standard albo wybierz **Local wallet**. Klucza lokalnego portfela nie można wyeksportować. Wyczyszczenie danych strony może trwale usunąć dostęp.
 
