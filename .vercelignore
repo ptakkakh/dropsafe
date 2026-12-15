@@ -1,0 +1,13 @@
+.local
+.env*
+keys
+Kieszonkowe-dane
+*.zip
+*.log
+*.png
+*.mp4
+.next
+.next-*
+.videos
+node_modules
+docs/images/demo-new.webp
