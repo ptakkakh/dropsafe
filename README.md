@@ -30,7 +30,34 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffcf19?style=for-the-badge&labelColor=191a16" alt="License: MIT"></a>
 </p>
 
+<p align="center">
+  <img src="docs/images/demo.webp" alt="A Devnet walkthrough showing test tokens, the vault, a withdrawal request and a guardian veto" width="100%">
+</p>
+
 On devnet, the owner requested a withdrawal and a guardian cancelled it from a second wallet. **The tokens stayed in the vault.** We also tested the same program in LiteSVM without a veto. At 71:59:59 the program refused the withdrawal. One second later it paid the owner.
+
+## What it looks like
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/desktop.webp" alt="Dropsafe landing page with pocket and vault cards"></td>
+    <td width="50%"><img src="docs/images/limits.webp" alt="Setting a pocket limit and guardian"></td>
+  </tr>
+  <tr>
+    <td><b>Landing.</b> Start with a wallet or explore the demo.</td>
+    <td><b>Your limit.</b> Choose a currency and guardian before activating protection.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/pocket.webp" alt="Pocket balances and test tokens on Solana Devnet"></td>
+    <td><img src="docs/images/vault.webp" alt="Vault with a pending withdrawal and guardian link"></td>
+  </tr>
+  <tr>
+    <td><b>Pocket.</b> See the spending limit and available test tokens.</td>
+    <td><b>Vault.</b> Follow the withdrawal clock and share the guardian link.</td>
+  </tr>
+</table>
+
+The Pocket and Vault screenshots show Devnet test tokens. The animation shows a Devnet run with test signers.
 
 ## What it did on devnet
 

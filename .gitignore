@@ -31,3 +31,5 @@ keys/
 __pycache__/
 apps/web/next-env.d.ts
 *.tsbuildinfo
+
+!docs/images/*.webp

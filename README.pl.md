@@ -30,7 +30,34 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-ffcf19?style=for-the-badge&labelColor=191a16" alt="Licencja MIT"></a>
 </p>
 
+<p align="center">
+  <img src="docs/images/demo.webp" alt="Przebieg na Devnecie z testowymi tokenami, sejfem, wypłatą i wetem opiekuna" width="100%">
+</p>
+
 Właściciel zlecił wypłatę na devnecie. Opiekun anulował ją z drugiego portfela. **Tokeny zostały w sejfie.** Test tego samego programu w LiteSVM pokazuje, co się dzieje bez weta. Po 71:59:59 wypłata jest zablokowana. Sekundę później środki wracają do właściciela.
+
+## Jak to wygląda
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/desktop.webp" alt="Strona główna Dropsafe z kartami Pocket i Vault"></td>
+    <td width="50%"><img src="docs/images/limits.webp" alt="Ustawianie limitu i opiekuna"></td>
+  </tr>
+  <tr>
+    <td><b>Strona główna.</b> Podłącz portfel lub wypróbuj demo.</td>
+    <td><b>Twój limit.</b> Wybierz walutę i opiekuna przed włączeniem ochrony.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/pocket.webp" alt="Saldo portfela i tokeny testowe na Solana Devnet"></td>
+    <td><img src="docs/images/vault.webp" alt="Sejf z oczekującą wypłatą i linkiem dla opiekuna"></td>
+  </tr>
+  <tr>
+    <td><b>Pocket.</b> Sprawdź limit i dostępne tokeny testowe.</td>
+    <td><b>Vault.</b> Śledź czas do wypłaty i udostępnij link opiekunowi.</td>
+  </tr>
+</table>
+
+Zrzuty Pocket i Vault pokazują testowe tokeny Devnet. Animacja przedstawia przebieg na Devnecie z testowymi portfelami.
 
 ## Co zrobił na devnecie
 
