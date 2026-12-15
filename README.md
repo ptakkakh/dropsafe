@@ -15,7 +15,11 @@
 </p>
 
 <p align="center">
-  <a href="#demo"><b>Try the wallet-free demo</b></a> ·
+  <b>Live app: <a href="https://dropsafe-amber.vercel.app">dropsafe-amber.vercel.app</a></b> · <a href="https://dropsafe-amber.vercel.app/demo">wallet-free demo</a>
+</p>
+
+<p align="center">
+  <a href="https://dropsafe-amber.vercel.app/demo"><b>Try the wallet-free demo</b></a> ·
   <a href="#how-coingecko-api-is-used"><b>CoinGecko data</b></a> ·
   <a href="#how-solana-is-used"><b>Solana program</b></a> ·
   <a href="#how-the-keeper-decides"><b>Decision rules</b></a> ·
@@ -136,7 +140,7 @@ pnpm install --frozen-lockfile
 pnpm run dev:web
 ```
 
-Open [localhost on port 3180](http://127.0.0.1:3180) and select **Try demo**. No keys, extension or SOL required. Choose a currency during onboarding. **Limits** lets you change it later. The interface and routes are in English.
+The app is live at [dropsafe-amber.vercel.app](https://dropsafe-amber.vercel.app). Open [/demo](https://dropsafe-amber.vercel.app/demo) and select **Try demo**, or run it yourself and open [localhost on port 3180](http://127.0.0.1:3180). No keys, extension or SOL required. Choose a currency during onboarding. **Limits** lets you change it later. The interface and routes are in English.
 
 For real Devnet transactions, follow the [local setup guide](deploy/README.md). Choose a detected Wallet Standard provider or **Local wallet**. The latter stores a non-exportable signing key in this browser. Clearing site data can erase access permanently.
 
