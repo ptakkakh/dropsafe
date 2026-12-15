@@ -13,6 +13,18 @@ p.setDefaultTimeout(12500);
 const click = (name) =>
   p.getByRole("button", { name, exact: true }).first().click();
 p.on("pageerror", (err) => console.error(err.message));
+async function checkWalletAccount() {
+  assert.equal(
+    await p.getByText("Local Devnet wallet", { exact: true }).count(),
+    0,
+  );
+  await click("Wallet account");
+  const account = p.getByRole("dialog", { name: "Local Devnet wallet" });
+  await account.getByRole("button", { name: "Copy address" }).waitFor();
+  await account.getByRole("link", { name: "Get test SOL" }).waitFor();
+  await account.getByRole("button", { name: "Close", exact: true }).click();
+  await account.waitFor({ state: "hidden" });
+}
 try {
   for (const reducedMotion of ["reduce", "no-preference"]) {
     const demo = await browser.newPage({
@@ -65,7 +77,7 @@ try {
   await click("Local wallet");
   await p.getByText("Display currency").waitFor();
   await click("Skip");
-  await p.getByText("Local Devnet wallet").waitFor();
+  await checkWalletAccount();
   const readAddress = () =>
     p.evaluate(async () => {
       const db = await new Promise((ok) => {
@@ -84,7 +96,7 @@ try {
   const original = await readAddress();
   await p.reload();
   await click("Local wallet");
-  await p.getByText("Local Devnet wallet").waitFor();
+  await checkWalletAccount();
   assert.deepEqual(await readAddress(), original);
   const owner = new PublicKey(Uint8Array.from(original));
   let signed = false;

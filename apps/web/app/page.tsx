@@ -1,9 +1,5 @@
 "use client";
-import type {
-  Token,
-  Portfolio,
-  Entry,
-} from "@dropsafe/shared/engine";
+import type { Token, Portfolio, Entry } from "@dropsafe/shared/engine";
 import type { Adapter } from "@dropsafe/shared/wallets";
 import type { ActionArgs } from "@dropsafe/shared/network";
 type Money = (value: number, price?: boolean) => string;
@@ -698,7 +694,11 @@ export default function Home() {
                     Connect wallet
                   </button>
                 ) : (
-                  <button className="outline" onClick={() => show("account")}>
+                  <button
+                    className="outline"
+                    aria-label={live ? "Wallet account" : undefined}
+                    onClick={() => show("account")}
+                  >
                     {live ? short(actor) : "Demo mode"}
                     <ChevronDown />
                   </button>
@@ -882,37 +882,6 @@ export default function Home() {
                             <ChevronRight />
                           </button>
                         </div>
-                      )}
-                      {live && !guardian && s.pocket[0].qty < 0.015 && (
-                        <p>
-                          {provider.current?.local && (
-                            <>
-                              <b>Local Devnet wallet</b>
-                              <br />
-                              This key lives in this browser only. Use test
-                              funds only.
-                              <br />
-                              <button
-                                className="copyAddress"
-                                onClick={async () => {
-                                  await navigator.clipboard.writeText(actor);
-                                  toast("Address copied");
-                                }}
-                              >
-                                <Copy />
-                                {short(actor)}
-                              </button>
-                            </>
-                          )}
-                          Allow 0.02 test SOL for fees and account setup.{" "}
-                          <a
-                            href="https://faucet.solana.com"
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <b>Get SOL ↗</b>
-                          </a>
-                        </p>
                       )}
                       {live &&
                         s.pocket[0].qty * s.pocket[0].price > s.limit && (
@@ -1191,57 +1160,86 @@ export default function Home() {
               </>
             )}
             {modal === "account" && (
-              <>
-                <h2 id="modal-heading">
-                  {live ? provider.current?.name || "Wallet" : "Demo mode"}
-                </h2>
-                <p>{live ? actor : "Demo data is saved in this browser."}</p>
+              <div className="accountPanel">
+                <div className="accountHeading">
+                  <h2 id="modal-heading">
+                    {live
+                      ? provider.current?.local
+                        ? "Local Devnet wallet"
+                        : provider.current?.name || "Wallet"
+                      : "Demo mode"}
+                  </h2>
+                </div>
                 {live && (
+                  <div className="accountWallet">
+                    <div className="accountAddress">
+                      <div>
+                        <small>Wallet address</small>
+                        <code title={actor}>{short(actor)}</code>
+                      </div>
+                      <button
+                        aria-label="Copy address"
+                        onClick={async () => {
+                          await navigator.clipboard.writeText(actor);
+                          toast("Address copied");
+                          close();
+                        }}
+                      >
+                        <Copy size={17} /> Copy
+                      </button>
+                    </div>
+                    {provider.current?.local && (
+                      <small>
+                        Test funds only. Clearing browser data deletes the key.
+                      </small>
+                    )}
+                    {(provider.current?.local ||
+                      (!guardian && s.pocket[0].qty < 0.015)) && (
+                      <a
+                        className="accountRow"
+                        href="https://faucet.solana.com"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Get test SOL
+                        <ArrowUpRight size={17} />
+                      </a>
+                    )}
+                  </div>
+                )}
+                <div className="accountPreferences">
+                  <h3>Display currency</h3>
+                  {picker}
+                </div>
+                <div className="accountActions">
+                  {!guardian && (
+                    <button
+                      className="accountRow"
+                      onClick={() => {
+                        close();
+                        path("start");
+                        welcome(true);
+                      }}
+                    >
+                      Replay introduction <ChevronRight size={17} />
+                    </button>
+                  )}
+                  {!live && (
+                    <button
+                      className="accountRow"
+                      onClick={() => demoStart(true)}
+                    >
+                      Start over <ChevronRight size={17} />
+                    </button>
+                  )}
                   <button
-                    className="wide"
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(actor);
-                      toast("Address copied");
-                      close();
-                    }}
+                    className="accountRow accountDisconnect"
+                    onClick={leave}
                   >
-                    <Copy />
-                    Copy address
+                    {live ? "Disconnect" : "Exit demo"} <LogOut size={17} />
                   </button>
-                )}
-                {live && provider.current?.local && (
-                  <p>
-                    Devnet only. This key is stored in this browser. Clearing
-                    site data removes access. Never send real funds here.
-                  </p>
-                )}
-                <b>Display currency</b>
-                {picker}
-                <small>
-                  Changing currency only updates how amounts are displayed.
-                </small>
-                {!guardian && (
-                  <button
-                    className="wide"
-                    onClick={() => {
-                      close();
-                      path("start");
-                      welcome(true);
-                    }}
-                  >
-                    Replay introduction
-                  </button>
-                )}
-                {!live && (
-                  <button className="wide" onClick={() => demoStart(true)}>
-                    Start over
-                  </button>
-                )}
-                <button className="wide" onClick={leave}>
-                  <LogOut />
-                  {live ? "Disconnect" : "Exit demo"}
-                </button>
-              </>
+                </div>
+              </div>
             )}
             {modal === "settings" && (
               <form onSubmit={save}>
