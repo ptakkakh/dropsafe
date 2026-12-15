@@ -14,7 +14,6 @@ import {
   Transaction,
   SystemProgram,
   Keypair,
-  sendAndConfirmTransaction,
 } from "@solana/web3.js";
 import {
   getAssociatedTokenAddressSync as ata,
@@ -365,8 +364,23 @@ export async function runKeeper(
         ),
       );
   }
-  if (tx.instructions.length)
-    return sendAndConfirmTransaction(rpc, tx, [keeper], {
-      commitment: "confirmed",
+  if (tx.instructions.length) {
+    // Poll for confirmation instead of a WebSocket subscription, which Workers cannot hold open.
+    tx.feePayer = keeper.publicKey;
+    tx.recentBlockhash = (await rpc.getLatestBlockhash()).blockhash;
+    tx.sign(keeper);
+    const sig = await rpc.sendRawTransaction(tx.serialize(), {
+      preflightCommitment: "confirmed",
     });
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => setTimeout(r, 1000));
+      const {
+        value: [state],
+      } = await rpc.getSignatureStatuses([sig]);
+      if (state?.err) throw Error("Keeper transaction rejected");
+      if (["confirmed", "finalized"].includes(state?.confirmationStatus ?? ""))
+        return sig;
+    }
+    throw Error("Keeper transaction not confirmed · " + sig);
+  }
 }

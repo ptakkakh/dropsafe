@@ -33,3 +33,5 @@ apps/web/next-env.d.ts
 *.tsbuildinfo
 
 !docs/images/*.webp
+.dev.vars*
+.wrangler/

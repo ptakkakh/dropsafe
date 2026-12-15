@@ -28,3 +28,5 @@ docs/images/demo-new.webp
 keys/
 node_modules/
 target/
+.dev.vars*
+.wrangler/

@@ -37,6 +37,10 @@ The packaged program lives at `chain/artifacts/dropsafe-devnet.so`. Compare a fr
 
 For a private Linux host, the optional [systemd unit](dropsafe-worker.service) assumes Node 26 at `/usr/bin/node`, a dedicated `dropsafe` user and a checkout at `/opt/dropsafe`. Install workspace dependencies and configure the local keys first. Run only one keeper per setup. The unit starts the keeper alone and does not expose a web port.
 
+### Keeper on Cloudflare Workers
+
+The same sweep also runs as a Cloudflare Worker with a cron trigger every minute ([deploy/cloudflare-keeper](cloudflare-keeper)). From that folder run `npx wrangler deploy`, then set `KEEPER_JSON`, `COINGECKO_API_KEY`, `DEVNET_RPC` and `CG_PRO` with `wrangler secret put`. Set `DRY_RUN=1` to read and decide without sending. `node apps/worker/src/keeper.ts --dry` does the same locally. Run only one keeper (Worker or Node) against the same vaults.
+
 ### Releases
 
 Push an annotated semantic version tag on a verified commit to trigger the release workflow. The job repeats CI and publishes a GitHub Release with one evidence ZIP containing the program digest. It never needs a wallet or a deployment key.
