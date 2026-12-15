@@ -57,7 +57,7 @@ On devnet, the owner requested a withdrawal and a guardian cancelled it from a s
   </tr>
 </table>
 
-The Pocket and Vault screenshots show Devnet test tokens. The animation uses screenshots from the wallet-free simulation.
+The Pocket and Vault screenshots show Devnet test tokens. The animation shows the wallet-free simulation.
 
 ## What it did on devnet
 

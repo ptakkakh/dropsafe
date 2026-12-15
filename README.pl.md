@@ -57,7 +57,7 @@ Właściciel zlecił wypłatę na devnecie. Opiekun anulował ją z drugiego por
   </tr>
 </table>
 
-Zrzuty Pocket i Vault pokazują testowe tokeny Devnet. Animacja wykorzystuje zrzuty z symulacji dostępnej bez portfela.
+Zrzuty Pocket i Vault pokazują testowe tokeny Devnet. Animacja pokazuje symulację dostępną bez portfela.
 
 ## Co zrobił na devnecie
 
