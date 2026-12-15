@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/demo.webp" alt="Przebieg na Devnecie z testowymi tokenami, sejfem, wypłatą i wetem opiekuna" width="100%">
+  <img src="docs/images/demo.webp" alt="Animowany pokaz symulacji Dropsafe z limitem, sejfem i anulowaniem wypłaty" width="100%">
 </p>
 
 Właściciel zlecił wypłatę na devnecie. Opiekun anulował ją z drugiego portfela. **Tokeny zostały w sejfie.** Test tego samego programu w LiteSVM pokazuje, co się dzieje bez weta. Po 71:59:59 wypłata jest zablokowana. Sekundę później środki wracają do właściciela.
@@ -57,7 +57,7 @@ Właściciel zlecił wypłatę na devnecie. Opiekun anulował ją z drugiego por
   </tr>
 </table>
 
-Zrzuty Pocket i Vault pokazują testowe tokeny Devnet. Animacja przedstawia przebieg na Devnecie z testowymi portfelami.
+Zrzuty Pocket i Vault pokazują testowe tokeny Devnet. Animacja wykorzystuje zrzuty z symulacji dostępnej bez portfela.
 
 ## Co zrobił na devnecie
 

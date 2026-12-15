@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/demo.webp" alt="A Devnet walkthrough showing test tokens, the vault, a withdrawal request and a guardian veto" width="100%">
+  <img src="docs/images/demo.webp" alt="An animated walkthrough of the Dropsafe simulation showing limits, vault and guardian cancellation" width="100%">
 </p>
 
 On devnet, the owner requested a withdrawal and a guardian cancelled it from a second wallet. **The tokens stayed in the vault.** We also tested the same program in LiteSVM without a veto. At 71:59:59 the program refused the withdrawal. One second later it paid the owner.
@@ -57,7 +57,7 @@ On devnet, the owner requested a withdrawal and a guardian cancelled it from a s
   </tr>
 </table>
 
-The Pocket and Vault screenshots show Devnet test tokens. The animation shows a Devnet run with test signers.
+The Pocket and Vault screenshots show Devnet test tokens. The animation uses screenshots from the wallet-free simulation.
 
 ## What it did on devnet
 
