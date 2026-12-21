@@ -16,7 +16,7 @@
     "@solana/spl-token": "^0.4.15",
     "@wallet-standard/app": "^1.1.1",
     "buffer": "^6.0.3",
-    "lucide-react": "^1.91.0",
+    "lucide-react": "^1.94.0",
     "motion": "^12.43.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
